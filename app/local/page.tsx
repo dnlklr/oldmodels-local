@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { localSingleUser } from '../../lib/accounts-config';
 import { selfHosted } from '../../services/providers/self-hosted.mjs';
 import { appPath } from '../../web/lib/app-path';
 import { Setup } from './Setup';
@@ -52,6 +53,7 @@ export default function LocalPage() {
           <h1>Old Models Local</h1>
           <p className={styles.lead}>Run historical image, audio and video models on your own computer. Once you have the software and model files, you can work offline.</p>
           <a href="#models">Browse tested models ↓</a>
+          {localSingleUser && <p><a href={appPath("/text")}>Text: Daughter 花兒 (EIM-1, 2026) ↗</a> · optional browser-only model</p>}
           <div className={styles.access}>
             {local ? <>
               <h2>Running locally</h2>

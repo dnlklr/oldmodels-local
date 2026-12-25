@@ -209,3 +209,18 @@ For the optional browser test, start the full Mac set first. With Playwright, Ch
 ```sh
 OLD_MODELS_TEST_URL=http://127.0.0.1:4338 node tests/browser/local-guide.mjs --local
 ```
+
+## Optional text model: Daughter 花兒 (EIM-1, 2026)
+
+The Text tab in the native local app runs the archived step-400 character-level poetry model in a browser worker. No GPU, Python model runtime, or hosted inference is needed. The runtime artifacts are pinned to the Hugging Face revision in `config/daughter-artifact-lock.json`; the weights are not included in Git. Download the public release to your private local data folder using:
+
+```sh
+./oldmodels download eim1-daughter
+./oldmodels verify eim1-daughter
+./oldmodels install --native
+./oldmodels start --native
+```
+
+For experimental Docker setups, use `--docker` instead of `--native` for install and start. Restart the app after adding Daughter so the web container can mount its model folder read-only.
+
+Open http://127.0.0.1:4338/text. The normal audio/video workers can be selected at install/start as before. Reference settings: prompt `~花兒`, seed 2, 16 characters, temperature 1.0. The browser only loads four checksum-verified local files; after setup no internet is required. The `Text` tab remains optional even with `--all`. The MIT code notice is retained; the original weights' redistribution rights are not established. No hosted deployment is intended.

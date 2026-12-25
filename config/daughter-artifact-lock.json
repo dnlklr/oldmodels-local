@@ -1,0 +1,30 @@
+{
+  "repo": "vgel/eim1-daughter",
+  "revision": "8b269a075685ff688a98f8628012f9cb173b34aa",
+  "files": [
+    {
+      "path": "text/eim1-daughter/LICENSE",
+      "bytes": 1079,
+      "sha256": "159e5b75d94df774e6f3afded292a0bbc74042a4002eb9e86e4c07990f6ba7e7",
+      "url": "https://huggingface.co/vgel/eim1-daughter/resolve/8b269a075685ff688a98f8628012f9cb173b34aa/LICENSE"
+    },
+    {
+      "path": "text/eim1-daughter/daughter-meta.json",
+      "bytes": 3091,
+      "sha256": "00f4c744d3920efaeb9f3b8e99630997e1c0be8c9e3b80e6030db815926f3175",
+      "url": "https://huggingface.co/vgel/eim1-daughter/resolve/8b269a075685ff688a98f8628012f9cb173b34aa/daughter-meta.json"
+    },
+    {
+      "path": "text/eim1-daughter/daughter-model.js",
+      "bytes": 6355,
+      "sha256": "4227405d6e21f3aaa8f99003f6d5ad4eca8a7233937f2b0d31dd586c64cfa72f",
+      "url": "https://huggingface.co/vgel/eim1-daughter/resolve/8b269a075685ff688a98f8628012f9cb173b34aa/daughter-model.js"
+    },
+    {
+      "path": "text/eim1-daughter/daughter-packed.f32",
+      "bytes": 2555904,
+      "sha256": "c5eec640fe2d67322d0d941c1519bc04d019a273829678097e3fc5f20a696142",
+      "url": "https://huggingface.co/vgel/eim1-daughter/resolve/8b269a075685ff688a98f8628012f9cb173b34aa/daughter-packed.f32"
+    }
+  ]
+}

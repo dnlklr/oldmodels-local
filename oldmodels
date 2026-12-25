@@ -9,7 +9,7 @@ import os
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'tools/local'))
-from assets import IMAGES,MEDIA,NATIVE_MEDIA,download_plan,prepare
+from assets import IMAGES,MEDIA,NATIVE_MEDIA,TEXT,download_plan,prepare
 from native import native,stop_native
 
 def main():
@@ -47,7 +47,9 @@ def main():
         p.error('Use --plan, --from or --mirror with download.')
     if args.manual_only and (args.action!='download' or args.mirror or not (args.plan or args.source)):
         p.error('Use --manual-only with download and --plan or --from. Manual imports are offline.')
-    if models-IMAGES-MEDIA: p.error('Unknown models: '+', '.join(sorted(models-IMAGES-MEDIA)))
+    if models-IMAGES-MEDIA-TEXT: p.error('Unknown models: '+', '.join(sorted(models-IMAGES-MEDIA-TEXT)))
+    if models & TEXT and args.action not in ('download','verify'):
+        p.error('Daughter runs in the browser. Use download/verify eim1-daughter, then install/start the normal Local app.')
     args.experimental_gpu=set(filter(None,args.experimental_gpu.split(',')))
     if args.experimental_gpu and (args.native or not args.experimental_gpu<=models or
         not args.experimental_gpu<={'disco-diffusion','laion400m','sdxl','dalle-mega'}):

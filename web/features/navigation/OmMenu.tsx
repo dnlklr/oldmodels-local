@@ -172,6 +172,7 @@ export function OmMenu({
           {mediaEnabled && <>
             <a href={appPath("/audio")}>Audio</a>
             <a href={appPath("/video")}>Video</a>
+            {localSingleUser && <a href={appPath("/text")}>Text</a>}
             <a href={appPath("/media")}>My media</a>
           </>}
           <div
@@ -208,9 +209,9 @@ export function OmMenu({
               <a href={appPath("/archive/image")}>Image</a>
               <a href={appPath("/archive/video")}>Video</a>
               <a href={appPath("/archive/audio")}>Audio</a>
-              <span className="om-soon">
+              {localSingleUser ? <a href={appPath("/text")}>Text</a> : <span className="om-soon">
                 Text <small>(coming soon)</small>
-              </span>
+              </span>}
             </div>
           </div>
           <a href={localGuide()}>Run locally</a>

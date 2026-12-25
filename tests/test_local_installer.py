@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/local"))
-from assets import IMAGES, MEDIA, files_for, transfer
+from assets import IMAGES, MEDIA, TEXT, files_for, transfer
 from local_compose import SPECS, TEMPLATES, stack, templates_for
 
 
@@ -24,7 +24,7 @@ class LocalInstaller(unittest.TestCase):
         self.assertEqual(sum(len(spec.presets) for spec in SPECS.values()), 36)
         self.assertEqual(len(MEDIA), 8)
         seen = {}
-        for model in sorted(IMAGES | MEDIA):
+        for model in sorted(IMAGES | MEDIA | TEXT):
             entries = list(files_for(model))
             if model not in {"efros-leung", "image-quilting"}:
                 self.assertTrue(entries, model)
@@ -34,6 +34,21 @@ class LocalInstaller(unittest.TestCase):
                 self.assertRegex(f["sha256"], "^[a-f0-9]{64}$")
                 self.assertGreater(f.get("bytes") or f["maximum_bytes"], 0)
                 self.assertEqual(seen.setdefault(path, f["sha256"]), f["sha256"])
+
+    def test_daughter_mount_is_optional_and_read_only(self):
+        with TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            keys = dict.fromkeys(("session", "service", "database", "dispatch"), "fixture")
+            folder = home / "models/text/eim1-daughter"
+            mount = str(folder) + ":/models/text/eim1-daughter:ro"
+            def web_mounts():
+                return stack(home, set(), 4338, keys)["services"]["web"]["volumes"]
+            self.assertNotIn(mount, web_mounts())
+            folder.mkdir(parents=True)
+            self.assertIn(mount, web_mounts())
+            folder.rmdir()
+            folder.symlink_to(home)
+            self.assertNotIn(mount, web_mounts())
 
     def test_build_targets_cover_every_model(self):
         for family in templates_for(IMAGES):

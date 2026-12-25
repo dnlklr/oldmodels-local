@@ -53,6 +53,9 @@ def stack(home,models,port,keys,gpu='',socket_gid=0):
         OLD_MODELS_ENABLED_MODELS=','.join(sorted(images)))
     services['web']={'image':APP,'environment':app_env,'ports':[f'127.0.0.1:{port}:3000'],
         'depends_on':deps.copy(),'volumes':['private:/private'],'networks':['default','loopback']}
+    daughter=home/'models/text/eim1-daughter'
+    if daughter.is_dir() and daughter.resolve()==daughter:
+        services['web']['volumes'].append(str(daughter)+':/models/text/eim1-daughter:ro')
     if 'musicvae' in media:
         folder='public/audio/checkpoints/mel_2bar_small'
         services['web']['volumes'].append(str(ROOT/folder)+':/app/'+folder+':ro')
