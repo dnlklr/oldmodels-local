@@ -44,7 +44,7 @@ For all 11, use the following commands in the project folder. Stop any running i
 ./oldmodels start --native --all
 ```
 
-You can also select individual audio and video models. The [installation and model guide](docs/old-models-local.md) lists model IDs, performance observations, manual imports, backups and test commands.
+Use the individual model selector on the Local setup page, or choose a single model ID yourself. For a separate download (for example VITS), run `./oldmodels download --native vits --plan`, then `./oldmodels download --native vits` and `./oldmodels verify --native vits`. Previously verified files are reused. Browser VAE, DRAW and the two texture algorithms are included in the source. Optional Sketch-RNN draws vectors from one downloaded publisher checkpoint; it is separate from the 11-model collection. See [Sketch-RNN setup](docs/old-models-local.md#optional-sketch-rnn-2017). The [installation and model guide](docs/old-models-local.md) lists model IDs, performance observations, manual imports, backups and test commands.
 
 ## Other hardware
 

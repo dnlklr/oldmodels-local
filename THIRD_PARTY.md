@@ -6,6 +6,7 @@ This repository includes code, browser assets and model metadata from a number o
 
 - [Original VAE decoder](public/models/vae-kingma-2014/LICENSE.txt) and [DRAW decoder](public/models/draw-ericjang-2016/LICENSE.txt). The extraction code and artifact metadata are under [VAE](services/workers/vae) and [DRAW](services/workers/draw).
 - [Magenta](public/audio/vendor/magenta-LICENSE) and [TensorFlow.js](public/audio/vendor/tensorflow-LICENSE) support MusicVAE. Its [manifest](config/audio-assets.json) records the downloads.
+- Sketch-RNN uses the official [Magenta.js 0.2.0 bundle](public/sketch/vendor/NOTICE.txt), whose npm integrity and SHA-256, publisher checkpoint origins and exact checksums are recorded in [its manifest](config/sketch-rnn-artifact-lock.json). The Magenta and TensorFlow.js Apache-2.0 notices linked above also apply to the bundle. Checkpoint redistribution rights are not established; weights are downloaded from the publisher for private local use, never committed to this repository.
 - [pix2pix example sources and attribution](public/sources/pix2pix/ATTRIBUTION.md).
 - [SDXL license](public/licenses/sdxl-openrail-plus-plus-m.txt).
 

@@ -1,0 +1,37 @@
+{
+  "publisher": "Magenta / Google",
+  "format": "Original publisher Sketch-RNN decoder-only JSON model, int16 weights",
+  "license_note": "Apache-2.0 Magenta.js and TensorFlow.js software. Public publisher checkpoint download; separate model weight redistribution license not established. Do not bundle or republish weights. Local private use only.",
+  "runtime": {
+    "package": "@magenta/sketch@0.2.0",
+    "url": "https://registry.npmjs.org/@magenta/sketch/-/sketch-0.2.0.tgz",
+    "integrity": "sha512-vbbBU+fqDppu0O3v5E2XiwMpKf0cX0Oh5bLoKzBWUE8+Mri9t4ropYWl+Vwidp5RdpQ8qpiR5olT1jEbc7XW5w==",
+    "bundle_sha256": "d1543899c3ea8df4ed28c7519f47ab40108c05e275a5bd67db9781302981b10d"
+  },
+  "models": {
+    "sketch-rnn-cat": {
+      "path": "sketch-rnn/cat.gen.json",
+      "url": "https://storage.googleapis.com/quickdraw-models/sketchRNN/models/cat.gen.json",
+      "bytes": 2997378,
+      "sha256": "54d83b0b790323eb758739d7c685f12e1a68740361f35e451a3e0cee1b577ae9"
+    },
+    "sketch-rnn-dog": {
+      "path": "sketch-rnn/dog.gen.json",
+      "url": "https://storage.googleapis.com/quickdraw-models/sketchRNN/models/dog.gen.json",
+      "bytes": 2997381,
+      "sha256": "911cbbf38bdeea3c2487ec22c2855718862c41fa59312c29072f1805510a004e"
+    },
+    "sketch-rnn-rabbit": {
+      "path": "sketch-rnn/rabbit.gen.json",
+      "url": "https://storage.googleapis.com/quickdraw-models/sketchRNN/models/rabbit.gen.json",
+      "bytes": 2997384,
+      "sha256": "a2a0663c4a2eedeee096986a214534990312a8168f8d386e21a633ea3cbfdac1"
+    },
+    "sketch-rnn-dogbunny": {
+      "path": "sketch-rnn/dogbunny.gen.json",
+      "url": "https://storage.googleapis.com/quickdraw-models/sketchRNN/models/dogbunny.gen.json",
+      "bytes": 2997392,
+      "sha256": "2905b648861f61b17164ea830d4b4ae6857b74ffa64fe5d40a89c1d8f0cdaed4"
+    }
+  }
+}

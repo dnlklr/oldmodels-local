@@ -53,7 +53,7 @@ export default function LocalPage() {
           <h1>Old Models Local</h1>
           <p className={styles.lead}>Run historical image, audio and video models on your own computer. Once you have the software and model files, you can work offline.</p>
           <a href="#models">Browse tested models ↓</a>
-          {localSingleUser && <p><a href={appPath("/text")}>Text: Daughter 花兒 (EIM-1, 2026) ↗</a> · optional browser-only model</p>}
+          {localSingleUser && <><p><a href={appPath("/text")}>Text: Daughter 花兒 (EIM-1, 2026) ↗</a> · optional browser-only model</p><p><a href={appPath("/sketch")}>Sketch-RNN (2017) ↗</a> · optional browser vector drawing</p></>}
           <div className={styles.access}>
             {local ? <>
               <h2>Running locally</h2>

@@ -55,14 +55,50 @@ for (const engine of [chromium, webkit]) {
     for (const [option, args] of [['starter', '--native musicvae vits'], ['linux', '--docker sd-1-4 vits'], ['mac', '--native --all']]) {
       await page.selectOption('#platform', option);
       const last = './oldmodels start ' + args;
-      await page.waitForFunction(value => document.querySelector('pre code').textContent.endsWith(value), last);
+      await page.waitForFunction(value => document.querySelector('#setup > pre code').textContent.endsWith(value), last);
       await page.getByRole('button', { name: 'Copy commands' }).click();
       await page.waitForFunction(value => window.copied?.endsWith(value), last);
       const commands = ['doctor', 'download', 'install', 'start'].map(step => './oldmodels ' + step + ' ' + args);
       assert.equal(await page.evaluate(() => window.copied), commands.join(' &&\n'));
-      assert.equal(await page.locator('pre code').textContent(), commands.join(' &&\n'));
+      assert.equal(await page.locator('#setup > pre code').textContent(), commands.join(' &&\n'));
       await checkPage();
     }
+    const individual = page.locator('#individual');
+    await individual.getByRole('heading', { name: 'Download individual models' }).waitFor();
+    for (const id of ['musicvae', 'vits', 'riffusion', 'audioldm', 'musicgen', 'modelscope', 'text2video-zero']) {
+      await page.selectOption('#individual-model', 'native:' + id);
+      const args = '--native ' + id;
+      const download = ['./oldmodels download ' + args + ' --plan', './oldmodels download ' + args, './oldmodels verify ' + args].join(' &&\n');
+      const setup = ['doctor', 'install', 'start'].map(step => './oldmodels ' + step + ' ' + args).join(' &&\n');
+      assert.equal(await individual.locator('pre code').first().textContent(), download);
+      assert.equal(await individual.locator('pre code').last().textContent(), setup);
+      await individual.getByRole('button', { name: 'Copy download commands' }).click();
+      await page.waitForFunction(value => window.copied === value, download);
+      assert(!download.includes('--all'));
+      await checkPage();
+    }
+    for (const id of ['efros-leung', 'image-quilting', 'original-vae', 'draw']) {
+      await page.selectOption('#individual-model', 'browser:' + id);
+      assert.equal(await individual.getByRole('button', { name: 'Copy download commands' }).count(), 0);
+      assert.match(await individual.innerText(), /no separate model download/);
+      assert.equal(await individual.locator('pre code').count(), 1);
+    }
+    await page.selectOption('#individual-model', 'text:eim1-daughter');
+    assert.match(await individual.locator('pre code').first().textContent(), /download --native eim1-daughter/);
+    assert.equal(await individual.locator('pre code').last().textContent(), ['./oldmodels doctor --native', './oldmodels install --native', './oldmodels start --native'].join(' &&\n'));
+    for (const kind of ['cat', 'dog', 'rabbit', 'dogbunny']) {
+      await page.selectOption('#individual-model', 'sketch:sketch-rnn-' + kind);
+      assert.match(await individual.locator('pre code').first().textContent(), new RegExp('download --native sketch-rnn-' + kind + ' --plan'));
+      assert.equal(await individual.locator('pre code').last().textContent(), ['./oldmodels doctor --native', './oldmodels install --native', './oldmodels start --native'].join(' &&\n'));
+    }
+    await page.selectOption('#individual-model', 'docker:deepdream');
+    assert.match(await individual.innerText(), /manual import instructions/);
+    assert.match(await individual.locator('pre code').first().textContent(), /download --docker deepdream --plan/);
+    await page.selectOption('#individual-model', 'docker:sdxl');
+    assert.match(await individual.locator('pre code').last().textContent(), /install --docker sdxl --experimental-gpu sdxl/);
+    await individual.getByRole('button', { name: 'Copy individual setup commands' }).click();
+    await page.waitForFunction(() => window.copied?.includes('start --docker sdxl --experimental-gpu sdxl'));
+    await checkPage();
     for (const [medium, model] of [['audio', 'vits'], ['video', 'modelscope']]) {
       await page.locator(`main a[href="${path}/archive/${medium}"]`).click();
       await page.waitForURL(base + '/archive/' + medium);

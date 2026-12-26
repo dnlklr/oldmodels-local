@@ -21,11 +21,16 @@ def read(path):
 MEDIA = set(read('services/workers/media-presets.json')['models']) | {'musicvae'}
 NATIVE_MEDIA = MEDIA - {'cogvideo'}
 TEXT = {'eim1-daughter'}
+SKETCH = set(read('config/sketch-rnn-artifact-lock.json')['models'])
+OPTIONAL_BROWSER = TEXT | SKETCH
 IMAGES = set(read('services/k8s/control/catalog.json')['models'])
 
 def files_for(name):
     if name in TEXT:
         yield from read('config/daughter-artifact-lock.json')['files']
+        return
+    if name in SKETCH:
+        yield read('config/sketch-rnn-artifact-lock.json')['models'][name]
         return
     if name in IMAGES:
         yield from manifest_for([name])['entries']

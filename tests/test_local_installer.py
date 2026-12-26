@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/local"))
-from assets import IMAGES, MEDIA, TEXT, files_for, transfer
+from assets import IMAGES, MEDIA, TEXT, SKETCH, NATIVE_MEDIA, files_for, transfer
 from local_compose import SPECS, TEMPLATES, stack, templates_for
 
 
@@ -24,7 +24,7 @@ class LocalInstaller(unittest.TestCase):
         self.assertEqual(sum(len(spec.presets) for spec in SPECS.values()), 36)
         self.assertEqual(len(MEDIA), 8)
         seen = {}
-        for model in sorted(IMAGES | MEDIA | TEXT):
+        for model in sorted(IMAGES | MEDIA | TEXT | SKETCH):
             entries = list(files_for(model))
             if model not in {"efros-leung", "image-quilting"}:
                 self.assertTrue(entries, model)
@@ -34,6 +34,19 @@ class LocalInstaller(unittest.TestCase):
                 self.assertRegex(f["sha256"], "^[a-f0-9]{64}$")
                 self.assertGreater(f.get("bytes") or f["maximum_bytes"], 0)
                 self.assertEqual(seen.setdefault(path, f["sha256"]), f["sha256"])
+
+    def test_sketch_rnn_downloads_one_checkpoint_and_is_optional(self):
+        self.assertEqual(SKETCH, {'sketch-rnn-cat', 'sketch-rnn-dog', 'sketch-rnn-rabbit', 'sketch-rnn-dogbunny'})
+        self.assertFalse(SKETCH & (NATIVE_MEDIA | IMAGES | MEDIA | TEXT))
+        for name in SKETCH:
+            files = list(files_for(name))
+            self.assertEqual(len(files), 1)
+            self.assertEqual(files[0]['path'], 'sketch-rnn/' + name.removeprefix('sketch-rnn-') + '.gen.json')
+            self.assertTrue(files[0]['url'].startswith('https://storage.googleapis.com/quickdraw-models/sketchRNN/models/'))
+        import json
+        lock=json.loads((ROOT/'config/sketch-rnn-artifact-lock.json').read_text())
+        bundle=ROOT/'public/sketch/vendor/magentasketch-0.2.0.js'
+        self.assertEqual(hashlib.sha256(bundle.read_bytes()).hexdigest(), lock['runtime']['bundle_sha256'])
 
     def test_daughter_mount_is_optional_and_read_only(self):
         with TemporaryDirectory() as directory:

@@ -2,6 +2,7 @@
 
 import { Fragment, useRef, useState } from 'react';
 import styles from './local.module.css';
+import { IndividualSetup } from './IndividualSetup';
 
 const options = {
   mac: {
@@ -64,6 +65,7 @@ export function Setup() {
         <span role="status">{feedback}</span>
       </div>
       <p>When the app is ready, open <code>http://127.0.0.1:4338</code> in your browser. To stop it, run <code>./oldmodels stop {docker ? '--docker' : '--native'}</code> in a second terminal.</p>
+      <IndividualSetup />
     </section>
   );
 }

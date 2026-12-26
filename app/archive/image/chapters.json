@@ -224,6 +224,22 @@
     "availability": "planned"
   },
   {
+    "id": "sketch-rnn",
+    "year": "2017",
+    "date": "10 April",
+    "name": "Sketch-RNN",
+    "body": "Learns a distribution over sequences of pen strokes instead of pixels. A decoder samples relative pen movements and lift/end decisions to generate vector drawings. Old Models Local uses the publisher’s decoder-only browser checkpoints; each category is downloaded individually from Google’s public checkpoint storage. The separate model redistribution rights are not established, so weights are not hosted.",
+    "source": "https://arxiv.org/abs/1704.03477",
+    "credit": "Ha & Eck",
+    "image": null,
+    "alt": "",
+    "caption": "",
+    "period": "",
+    "width": null,
+    "height": null,
+    "availability": "local"
+  },
+  {
     "id": "progan",
     "year": "2017",
     "date": "27 October",

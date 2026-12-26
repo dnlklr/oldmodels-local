@@ -126,3 +126,12 @@
   .setup { padding: 18px 16px; }
   .setup pre { font-size: 14px; }
 }
+
+.individual {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+.individual h3 { margin: 0 0 12px; letter-spacing: -.025em; }
+.individual pre { white-space: pre-wrap; overflow-wrap: anywhere; }

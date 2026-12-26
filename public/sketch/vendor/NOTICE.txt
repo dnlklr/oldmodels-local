@@ -1,0 +1,1 @@
+Magenta Sketch-RNN browser runtime @magenta/sketch 0.2.0, including TensorFlow.js 1.1.2. Apache-2.0. Source: https://github.com/magenta/magenta-js/tree/master/sketch. npm archive and integrity are recorded in config/sketch-rnn-artifact-lock.json. See the Magenta and TensorFlow notices in public/audio/vendor. No model checkpoint is redistributed.

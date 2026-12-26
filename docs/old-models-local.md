@@ -27,6 +27,20 @@ Run `doctor` with the same model IDs you plan to install. Without any IDs it che
 
 Replace `--all` with a space-separated list of models to run a smaller installation. For example, use `musicvae vits` at each step for melodies and speech. The four browser image models are included even when you specify no workers. An unavailable native worker is reported and disabled. The app does not send the job to a hosted provider. Use `--port` and `--db-port` to change the loopback ports from 4338 and 55438.
 
+### Optional Sketch-RNN (2017)
+
+The original publisher's decoder-only browser checkpoints are individually selectable: `sketch-rnn-cat`, `sketch-rnn-dog`, `sketch-rnn-rabbit`, and `sketch-rnn-dogbunny`. Each needs only about 2.9 MiB of model files. The pinned official Magenta.js software is bundled under its Apache-2.0 license; separate model redistribution rights are unestablished, so weights are fetched from the publisher directly rather than bundled. Do not redistribute local checkpoint files.
+
+```sh
+./oldmodels download --native sketch-rnn-cat --plan
+./oldmodels download --native sketch-rnn-cat
+./oldmodels verify --native sketch-rnn-cat
+./oldmodels install --native
+./oldmodels start --native
+```
+
+Keep your previous media arguments on install and start when adding Sketch-RNN to an existing app. Use the same data folder if you use `--home`. Open [Sketch-RNN](http://127.0.0.1:4338/sketch) and select the category you downloaded. The same commands with a different Sketch-RNN model ID download only that checkpoint. It remains optional with `--all`, like Daughter. Chrome on Apple silicon generated nonempty SVG stroke paths from all four original files with WebGL disabled and external network requests blocked. This validates inference through this publisher browser port, not reproduction of the training environment. Docker support is not verified.
+
 ### What has run here
 
 The checks below used synthetic inputs on a 64 GiB Apple Silicon Mac. They show that one example worked for each listed method. Different hardware, seeds, settings and runtime builds can change the output. These are local ports. The controls include models that need a different machine and keep unavailable generation buttons disabled.

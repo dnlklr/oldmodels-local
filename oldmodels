@@ -9,7 +9,7 @@ import os
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'tools/local'))
-from assets import IMAGES,MEDIA,NATIVE_MEDIA,TEXT,download_plan,prepare
+from assets import IMAGES,MEDIA,NATIVE_MEDIA,OPTIONAL_BROWSER,SKETCH,download_plan,prepare
 from native import native,stop_native
 
 def main():
@@ -47,9 +47,11 @@ def main():
         p.error('Use --plan, --from or --mirror with download.')
     if args.manual_only and (args.action!='download' or args.mirror or not (args.plan or args.source)):
         p.error('Use --manual-only with download and --plan or --from. Manual imports are offline.')
-    if models-IMAGES-MEDIA-TEXT: p.error('Unknown models: '+', '.join(sorted(models-IMAGES-MEDIA-TEXT)))
-    if models & TEXT and args.action not in ('download','verify'):
-        p.error('Daughter runs in the browser. Use download/verify eim1-daughter, then install/start the normal Local app.')
+    if models-IMAGES-MEDIA-OPTIONAL_BROWSER: p.error('Unknown models: '+', '.join(sorted(models-IMAGES-MEDIA-OPTIONAL_BROWSER)))
+    if models & OPTIONAL_BROWSER and args.action not in ('download','verify'):
+        p.error('Optional browser models use individual download/verify commands, then install/start the normal Local app.')
+    if models & SKETCH and not args.native:
+        p.error('Sketch-RNN browser access is currently tested only in native Mac mode.')
     args.experimental_gpu=set(filter(None,args.experimental_gpu.split(',')))
     if args.experimental_gpu and (args.native or not args.experimental_gpu<=models or
         not args.experimental_gpu<={'disco-diffusion','laion400m','sdxl','dalle-mega'}):

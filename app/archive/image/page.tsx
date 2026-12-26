@@ -3,6 +3,7 @@ import { TimelineNav } from '../ArchiveLinks';
 import chapters from './chapters.json';
 import selectedImages from './selected-images.json';
 import { appPath } from '../../../web/lib/app-path';
+import { localSingleUser } from '../../../lib/accounts-config';
 import styles from './essay.module.css';
 import { timelineModels } from '../../../web/features/timeline/models';
 
@@ -21,7 +22,9 @@ const examples: Record<string, Example[]> = selectedImages;
 const launchLabels = new Map(timelineModels.map(model => [
   model.id, model.runsInBrowser ? 'Run in your browser' : 'Available in sandbox',
 ]));
+launchLabels.set('sketch-rnn', 'Run in Old Models Local');
 function sandboxHref(chapter: { id: string; availability: string }) {
+  if (chapter.id === 'sketch-rnn') return appPath(localSingleUser ? '/sketch' : '/local#individual');
   return chapter.availability === 'operational' && launchLabels.has(chapter.id)
     ? appPath(`/?model=${encodeURIComponent(chapter.id)}#sandbox`)
     : null;
